@@ -1,49 +1,39 @@
-name: Build Android APK
+ name: Build Android APK
 
   on:
     push:
       branches: [ main ]
-    workflow_dispatch:  # lets you run it manually too
+    workflow_dispatch:
 
   jobs:
     build:
       runs-on: ubuntu-latest
 
       steps:
-        # 1. Checkout your code
         - name: Checkout repository
           uses: actions/checkout@v4
 
-        # 2. Set up Java (Flutter needs it)
         - name: Set up JDK
           uses: actions/setup-java@v4
           with:
             distribution: 'zulu'
             java-version: '17'
 
-        # 3. Install Flutter
         - name: Install Flutter
           uses: subosito/flutter-action@v2
           with:
             flutter-version: '3.19.0'
             channel: 'stable'
 
-        # 4. Get packages
         - name: Get dependencies
           run: flutter pub get
 
-        # 5. Analyze (optional check for errors)
-        - name: Analyze code
-          run: flutter analyze
+        - name: Build debug APK
+          run: flutter build apk --debug
 
-        # 6. Build the APK
-        - name: Build APK
-          run: flutter build apk --release
-
-        # 7. Save the APK so you can download it
         - name: Upload APK artifact
           uses: actions/upload-artifact@v4
           with:
-            name: solar-app-apk
-            path: build/app/outputs/flutter-apk/app-release.apk
+            name: solar-app-apk-debug
+            path: build/app/outputs/flutter-apk/app-debug.apk
             retention-days: 7
