@@ -28,6 +28,9 @@
         - name: Get dependencies
           run: flutter pub get
 
+        - name: Accept Android licenses
+          run: flutter doctor --android-licenses
+
         - name: Build debug APK
           run: flutter build apk --debug
 
