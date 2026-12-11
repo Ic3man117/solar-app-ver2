@@ -260,8 +260,9 @@
                         child: ListTile(
                           title: Text(g.name),
                           subtitle: Text(
-                            '${g.power.toStringAsFixed(0)}W • ${g.hoursPerDay.toStringAsFixed(1)}h/day •
-  ${g.dailyWh.toStringAsFixed(0)} Wh/day',
+                            '${g.power.toStringAsFixed(0)}W • '
+                            '${g.hoursPerDay.toStringAsFixed(1)}h/day • '
+                            '${g.dailyWh.toStringAsFixed(0)} Wh/day',
                           ),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
@@ -350,8 +351,8 @@
         // Auto-select inverter closest to recommended size
         if (_inverters.isNotEmpty) {
           _inverters.sort((a, b) {
-            final da = (a.wattage ?? 0 - _design!.inverterSizeW).abs();
-            final db_ = (b.wattage ?? 0 - _design!.inverterSizeW).abs();
+            final da = ((a.wattage ?? 0) - _design!.inverterSizeW).abs();
+            final db_ = ((b.wattage ?? 0) - _design!.inverterSizeW).abs();
             return da.compareTo(db_);
           });
           _selectedInverter = _inverters.first;
@@ -545,8 +546,9 @@
                         Expanded(
                           child: TextField(
                             controller: TextEditingController(
-                              text: _overrideBatteryQty?.toString() ?? _design?.batteryQuantity.toString() ??
-  '1',
+                              text: _overrideBatteryQty?.toString() ??
+                                  _design?.batteryQuantity.toString() ??
+                                  '1',
                             ),
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
@@ -579,13 +581,18 @@
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      _resultRow('Solar Panels', '${_selectedPanel?.summary ?? '—"} × ${_design?.panelQuantity
-  ?? 0}'),
+                      _resultRow(
+                        'Solar Panels',
+                        '${_selectedPanel?.summary ?? '—'} × ${_design?.panelQuantity ?? 0}',
+                      ),
                       _resultRow('Total Panel Wattage', '${_design?.totalPanelWattage.toStringAsFixed(0)} W'),
-                      _resultRow('Inverter', '${_selectedInverter?.summary ?? '—"}'),
+                      _resultRow('Inverter', _selectedInverter?.summary ?? '—'),
                       _resultRow('Inverter Size', '${_design?.inverterSizeW.toStringAsFixed(0)} W'),
-                      _resultRow('Battery Bank', '${_design?.batteryAh.toStringAsFixed(0)} Ah ×
-  ${_design?.batteryQuantity ?? 0}'),
+                      _resultRow(
+                        'Battery Bank',
+                        '${_design?.batteryAh.toStringAsFixed(0)} Ah × '
+                        '${_design?.batteryQuantity ?? 0}',
+                      ),
                       _resultRow('Charge Controller', '${_design?.chargeControllerAmps.toStringAsFixed(0)} A'),
                       _resultRow('Wire Size', '${_design?.wireSizeMm2.toStringAsFixed(1)} mm²'),
                       const SizedBox(height: 12),
